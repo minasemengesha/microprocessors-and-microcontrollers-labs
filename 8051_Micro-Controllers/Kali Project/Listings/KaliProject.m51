@@ -1,0 +1,45 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    11/26/2026  15:19:41  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\USERS\MINASE\APPDATA\LOCAL\KEIL_V5\C51\BIN\BL51.EXE .\Objects\Exercise-07.obj TO .\Objects\KaliProject PRINT (.\Listi
+>> ngs\KaliProject.m51)
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\Exercise-07.obj (EXERCISE_07)
+
+
+LINK MAP OF MODULE:  .\Objects\KaliProject (EXERCISE_07)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0007H     ABSOLUTE     
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\KaliProject (EXERCISE_07)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        EXERCISE_07
+  C:0005H         SYMBOL        HERE
+  C:0000H         LINE#         5
+  C:0002H         LINE#         6
+  C:0004H         LINE#         7
+  C:0005H         LINE#         10
+  -------         ENDMOD        EXERCISE_07
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0007H BYTE ( 0%) *
+******************************************************************************
+
+Program Size: data=8.0 xdata=0 code=7
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

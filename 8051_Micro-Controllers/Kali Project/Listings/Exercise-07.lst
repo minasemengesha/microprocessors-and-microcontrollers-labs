@@ -1,0 +1,37 @@
+A51 MACRO ASSEMBLER  EXERCISE_07                                                          11/26/2026 15:19:41 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\Exercise-07.obj
+ASSEMBLER INVOKED BY: C:\Users\Minase\AppData\Local\Keil_v5\C51\BIN\A51.EXE ..\Lab-4\Exercise-07.a51 SET(SMALL) DEBUG PR
+                      INT(.\Listings\Exercise-07.lst) OBJECT(.\Objects\Exercise-07.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ; 8051 Addition Program
+                       2     
+0000                   3     ORG 0000H
+                       4     
+0000 7405              5     MOV A, #05H
+0002 7803              6     MOV R0, #03H
+0004 28                7     ADD A, R0
+                       8     
+0005                   9     HERE:
+0005 80FE             10         SJMP HERE
+                      11     
+                      12     END
+A51 MACRO ASSEMBLER  EXERCISE_07                                                          11/26/2026 15:19:41 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+HERE . . . . . . .  C ADDR   0005H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

@@ -1,0 +1,18 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Launch GNUSim8085",
+            "type": "process",
+            "command": "C:\\Program Files (x86)\\GNUSim8085\\bin\\gnusim8085.exe",
+            "problemMatcher": []
+        },
+        {
+            "label": "Launch Keil µVision 5",
+            "type": "process",
+            "command": "C:\\Users\\Minase\\AppData\\Local\\Keil_v5\\UV4\\UV4.exe",
+            "problemMatcher": []
+        }
+    ]
+}

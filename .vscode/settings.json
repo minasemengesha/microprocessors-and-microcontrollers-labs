@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "*.asm": "i8080-macroasm",
+        "*.a8080": "i8080-macroasm",
+        "*.mac": "i8080-macroasm"
+    },
+    "editor.tabSize": 8,
+    "editor.insertSpaces": false
+}

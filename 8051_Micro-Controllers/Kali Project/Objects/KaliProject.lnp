@@ -1,0 +1,3 @@
+".\Objects\Exercise-07.obj" 
+TO ".\Objects\KaliProject" 
+PRINT(".\Listings\KaliProject.m51")

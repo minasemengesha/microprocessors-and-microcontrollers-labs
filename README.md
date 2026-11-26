@@ -1,6 +1,6 @@
 # Microprocessors and Microcontrollers Labs
 
-A collection of laboratory exercises and practical demonstrations for the **Microprocessors and Microcontrollers** course.
+A collection of laboratory exercises and practical demonstrations for the **Microprocessors and Assembly Language** course.
 
 This repository contains assembly language programs, simulation projects, and supporting documentation developed as part of my Software Engineering coursework.
 
@@ -24,8 +24,8 @@ Microprocessors-and-Microcontrollers-Labs/
 │   └── Lab-3/
 │
 ├── 8051/
-│   ├── Lab-4/
-│   └── Lab-5/
+│   ├── Lab-4/ Kali Project/
+│   └── Lab-5/ Kali Project/
 │
 ├── Screenshots/
 ├── .gitignore
@@ -57,5 +57,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ---
 
 **Author:** Minase Mengesha  
-**Course:** Microprocessors and Microcontrollers  
+**Course:** Microprocessors and Assembly Language  
 **Department:** Software Engineering

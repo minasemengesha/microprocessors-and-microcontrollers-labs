@@ -32,3 +32,11 @@ NEXT:   DCR C
         STA 4153H
 
         HLT
+        
+; For example, 80H × 02H = 0100H
+
+;Register	Purpose
+;  A	     Accumulator (low byte)
+;  B	     First input number
+;  C	     Loop counter (second input)
+;  D	     High byte / carry counter

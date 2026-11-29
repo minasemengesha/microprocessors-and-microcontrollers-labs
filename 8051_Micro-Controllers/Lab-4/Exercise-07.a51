@@ -1,12 +1,1 @@
-; 8051 Addition Program
-
-ORG 0000H
-
-MOV A, #05H
-MOV R0, #03H
-ADD A, R0
-
-HERE:
-    SJMP HERE
-
-END
+; Lab 4: Exercise 07:

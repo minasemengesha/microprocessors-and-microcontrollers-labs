@@ -27,3 +27,12 @@ DONE:   MOV A, C       ; Move quotient to A
         STA 2052H      ; Store quotient
         HLT
 ; for example, 10H ÷ 02H = 05H
+
+; Main Instructions
+; Instruction	  Meaning
+; CMP B	         Compare A with B
+; JC DONE	 Jump if A is smaller than B
+; SUB B	         Subtract B from A
+; INR C	         Increase quotient by 1
+; JMP LOOP	 Repeat subtraction
+; STA 2052H	 Store quotient in memory

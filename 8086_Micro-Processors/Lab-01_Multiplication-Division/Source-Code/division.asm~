@@ -1,0 +1,29 @@
+;Let's begin with Experiment 01(b)
+; Register roles
+; A: Holds the current dividend/remainder.
+; B: Holds the divisor.
+; C: Counts the quotient.
+
+;trial code for division
+; DATA
+
+; CODE
+        JMP START
+
+START:  NOP
+        LXI H, 2050H
+        MOV B, M       ; B = Divisor
+        INX H
+        MOV A, M       ; A = Dividend
+        MVI C, 00H     ; C = Quotient
+
+LOOP:   CMP B          ; Compare A with B
+        JC DONE        ; If A < B, division ends
+        SUB B          ; A = A - B
+        INR C          ; Quotient = Quotient + 1
+        JMP LOOP
+
+DONE:   MOV A, C       ; Move quotient to A
+        STA 2052H      ; Store quotient
+        HLT
+; for example, 10H ÷ 02H = 05H

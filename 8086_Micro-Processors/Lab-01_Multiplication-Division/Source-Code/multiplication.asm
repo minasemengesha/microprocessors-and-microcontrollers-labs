@@ -4,7 +4,7 @@
 ; Experiment 01(a): Assembly Language Program to Multiply Two 8-bit Signed/Unsigned Numbers.
 ; Experiment 01(b): Assembly Language Program for Signed/Unsigned Division of Two Numbers.
 
-;Let's begin with Experiment 01(a)
+;Let's begin with Experiment 01(a):
 ; Register roles
 ; A: HAccumulator (low byte)
 ; B: First input number

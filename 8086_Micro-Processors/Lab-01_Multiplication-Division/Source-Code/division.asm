@@ -1,4 +1,10 @@
-;Let's begin with Experiment 01(b)
+; Lab 1 – Exercise 01: 
+; 8-bit Multiplication and Division
+; Experiment 01 contains two sections:
+; Experiment 01(a): Assembly Language Program to Multiply Two 8-bit Signed/Unsigned Numbers.
+; Experiment 01(b): Assembly Language Program for Signed/Unsigned Division of Two Numbers.
+
+; Let's begin with Experiment 01(b):
 ; Register roles
 ; A: Holds the current dividend/remainder.
 ; B: Holds the divisor.

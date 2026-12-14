@@ -32,6 +32,7 @@ LOOP:   CMP B          ; Compare A with B
 DONE:   MOV A, C       ; Move quotient to A
         STA 2052H      ; Store quotient
         HLT
+        
 ; for example, 10H ÷ 02H = 05H
 
 ; Main Instructions

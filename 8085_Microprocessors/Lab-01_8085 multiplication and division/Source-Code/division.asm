@@ -1,45 +1,260 @@
-; Lab 1 – Exercise 01: 
-; 8-bit Multiplication and Division
-; Experiment 01 contains two sections:
-; Experiment 01(a): Assembly Language Program to Multiply Two 8-bit Signed/Unsigned Numbers.
-; Experiment 01(b): Assembly Language Program for Signed/Unsigned Division of Two Numbers.
 
-; Let's begin with Experiment 01(b):
-; Register roles
-; A: Holds the current dividend/remainder.
-; B: Holds the divisor.
-; C: Counts the quotient.
+; ============================================================
+; MICROPROCESSORS AND MICROCONTROLLERS LAB
+; EXPERIMENT NO. 01 (b)
+; ============================================================
+;
+; TITLE:
+; ASSEMBLY LANGUAGE PROGRAM TO DIVIDE TWO 8-BIT NUMBERS
+;
+; ------------------------------------------------------------
+; 1. AIM
+; ------------------------------------------------------------
+; To implement an 8085 assembly language program to divide
+; two 8-bit unsigned numbers using repeated subtraction.
+;
+; ------------------------------------------------------------
+; 2. APPARATUS
+; ------------------------------------------------------------
+; 1. GNU Simulator
+; 2. Personal Computer (PC)
+;
+; ------------------------------------------------------------
+; 3. ALGORITHM
+; ------------------------------------------------------------
+;
+; PART A: INITIALIZATION AND INPUT
+;
+; 1. Start the program.
+; 2. Load HL with the starting memory address 2050H.
+; 3. Move the divisor from memory into register B.
+; 4. Increment HL to point to the next memory location.
+; 5. Move the dividend from memory into accumulator A.
+; 6. Initialize register C to zero to store the quotient.
+;
+; PART B: CHECK DIVISOR
+;
+; 7. Save the dividend temporarily in register D.
+; 8. Check whether the divisor is zero.
+; 9. If the divisor is zero, skip division and indicate an
+;    error using FFH as the quotient output.
+; 10. Otherwise, restore the dividend into accumulator A.
+;
+; PART C: DIVISION USING REPEATED SUBTRACTION
+;
+; 11. Compare accumulator A with divisor B.
+; 12. If A is smaller than B, finish the division.
+; 13. Otherwise, subtract B from A.
+; 14. Increment register C to count the quotient.
+; 15. Repeat comparison and subtraction until A is smaller
+;     than B.
+;
+; PART D: STORE THE RESULT
+;
+; 16. Save the remaining value in A as the remainder.
+; 17. Store the quotient at memory location 2052H.
+; 18. Store the remainder at memory location 2053H.
+; 19. Terminate the program.
+;
+; ------------------------------------------------------------
+; 4. MEMORY LOCATIONS
+; ------------------------------------------------------------
+;
+; 2050H = Divisor
+; 2051H = Dividend
+; 2052H = Quotient
+; 2053H = Remainder (additional output)
+;
+; NOTE:
+; If divisor is zero:
+; 2052H = FFH (error indicator)
+; 2053H = Original dividend
+;
+; ------------------------------------------------------------
+; 5. ASSEMBLY LANGUAGE PROGRAM
+; ------------------------------------------------------------
 
-;trial code for division
-; DATA
+        JMP START          ; Jump to START label
 
-; CODE
-        JMP START
+START:  NOP                ; No operation
 
-START:  NOP
-        LXI H, 2050H
-        MOV B, M       ; B = Divisor
-        INX H
-        MOV A, M       ; A = Dividend
-        MVI C, 00H     ; C = Quotient
+; LOAD INPUT NUMBERS
 
-LOOP:   CMP B          ; Compare A with B
-        JC DONE        ; If A < B, division ends
-        SUB B          ; A = A - B
-        INR C          ; Quotient = Quotient + 1
-        JMP LOOP
+        LXI H, 2050H       ; Load HL with divisor address
+        MOV B, M           ; Load divisor into B
+        INX H              ; Point to next memory location
+        MOV A, M           ; Load dividend into accumulator A
 
-DONE:   MOV A, C       ; Move quotient to A
-        STA 2052H      ; Store quotient
-        HLT
-        
-; for example, 10H ÷ 02H = 05H
+; INITIALIZE QUOTIENT AND SAVE DIVIDEND
 
-; Main Instructions
-; Instruction	  Meaning
-; CMP B	         Compare A with B
-; JC DONE	 Jump if A is smaller than B
-; SUB B	         Subtract B from A
-; INR C	         Increase quotient by 1
-; JMP LOOP	 Repeat subtraction
-; STA 2052H	 Store quotient in memory
+        MVI C, 00H         ; Initialize quotient counter to zero
+        MOV D, A           ; Save original dividend in D
+
+; CHECK WHETHER DIVISOR IS ZERO
+
+        MOV A, B           ; Copy divisor into accumulator
+        ORA A              ; Check whether divisor is zero
+        JZ DIV_ZERO        ; If zero, jump to error handling
+
+        MOV A, D           ; Restore original dividend into A
+
+; DIVISION USING REPEATED SUBTRACTION
+
+LOOP:   CMP B              ; Compare dividend/remainder with divisor
+        JC DONE            ; If A is smaller than B, finish
+
+        SUB B              ; Subtract divisor from accumulator
+        INR C              ; Increment quotient counter
+        JMP LOOP           ; Repeat division
+
+; STORE QUOTIENT AND REMAINDER
+
+DONE:   MOV D, A           ; Save remainder temporarily in D
+        MOV A, C           ; Move quotient into accumulator
+        STA 2052H          ; Store quotient in memory
+
+        MOV A, D           ; Move remainder into accumulator
+        STA 2053H          ; Store remainder in memory
+
+        HLT                ; Stop program execution
+
+; DIVISION BY ZERO HANDLING
+
+DIV_ZERO:
+
+        MVI A, FFH         ; FFH indicates division-by-zero error
+        STA 2052H          ; Store error indicator as quotient
+
+        MOV A, D           ; Restore original dividend
+        STA 2053H          ; Store original dividend as remainder
+
+        HLT                ; Stop program execution
+
+
+; ------------------------------------------------------------
+; 6. MAIN INSTRUCTIONS AND THEIR MEANINGS
+; ------------------------------------------------------------
+;
+; JMP START - Unconditionally jump to START.
+; NOP       - Perform no operation.
+; LXI H     - Load immediate 16-bit data into HL.
+; MOV B,M   - Copy memory data pointed to by HL into B.
+; INX H     - Increment HL register pair by one.
+; MOV A,M   - Copy memory data into accumulator A.
+; MVI C     - Load immediate data into register C.
+; MOV D,A   - Copy accumulator data into D.
+; MOV A,B   - Copy register B into accumulator A.
+; ORA A     - OR accumulator with itself; checks zero.
+; JZ        - Jump if zero flag is set.
+; CMP B     - Compare accumulator A with register B.
+; JC        - Jump if carry flag is set.
+; SUB B     - Subtract register B from accumulator A.
+; INR C     - Increment register C by one.
+; STA       - Store accumulator directly into memory.
+; HLT       - Halt program execution.
+;
+; ------------------------------------------------------------
+; 7. REGISTER ROLES
+; ------------------------------------------------------------
+;
+; A - Accumulator:
+;     Holds the dividend and the changing remainder during
+;     repeated subtraction.
+;
+; B - Divisor:
+;     Holds the number used for repeated subtraction.
+;
+; C - Quotient counter:
+;     Counts how many times the divisor is subtracted.
+;
+; D - Temporary register:
+;     Saves the original dividend and later holds the remainder.
+;
+; HL - Memory pointer:
+;      Points to the input memory locations.
+;
+; ------------------------------------------------------------
+; 8. OBSERVATION AND TEST CASES
+; ------------------------------------------------------------
+;
+; TEST 1:
+; Input:
+; 2050H = 02H (Divisor)
+; 2051H = 08H (Dividend)
+;
+; Calculation:
+; 08H / 02H = 04H
+;
+; Output:
+; 2052H = 04H (Quotient)
+; 2053H = 00H (Remainder)
+;
+; TEST 2:
+; Input:
+; 2050H = 05H (Divisor)
+; 2051H = 14H (Dividend)
+;
+; Calculation:
+; 14H / 05H = 04H, remainder 00H
+;
+; Output:
+; 2052H = 04H
+; 2053H = 00H
+;
+; TEST 3:
+; Input:
+; 2050H = 05H (Divisor)
+; 2051H = 17H (Dividend)
+;
+; Calculation:
+; 17H / 05H = 04H, remainder 03H
+;
+; Output:
+; 2052H = 04H
+; 2053H = 03H
+;
+; TEST 4:
+; Input:
+; 2050H = 03H (Divisor)
+; 2051H = 15H (Dividend)
+;
+; Calculation:
+; 15H / 03H = 07H, remainder 00H
+;
+; Output:
+; 2052H = 07H
+; 2053H = 00H
+;
+; TEST 5:
+; Input:
+; 2050H = 00H (Divisor)
+; 2051H = 08H (Dividend)
+;
+; Calculation:
+; Division by zero is undefined.
+;
+; Output:
+; 2052H = FFH (Error indicator)
+; 2053H = 08H (Original dividend)
+;
+; ------------------------------------------------------------
+; 9. RESULT
+; ------------------------------------------------------------
+; Thus, the 8085 assembly language program for dividing two
+; 8-bit unsigned numbers using repeated subtraction was
+; implemented and tested successfully in GNU Simulator.
+; The quotient is stored at memory location 2052H and the
+; remainder is stored at memory location 2053H.
+;
+; ------------------------------------------------------------
+; 10. TASK
+; ------------------------------------------------------------
+; Implement division of two 8-bit numbers using repeated
+; subtraction and store the quotient in memory.
+;
+; This program also includes remainder storage and
+; division-by-zero handling as additional improvements.
+;
+; ============================================================
+; END OF EXPERIMENT NO. 01 (b)
+; ============================================================

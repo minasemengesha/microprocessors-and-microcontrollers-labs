@@ -18,14 +18,14 @@ This repository contains assembly language programs, simulation projects, and su
 Microprocessors-and-Microcontrollers-Labs/
 │
 ├── .vscode/
-├── 8085/
-│   ├── Lab-1/
-│   ├── Lab-2/
-│   └── Lab-3/
+├── 8085_Microprocessors/
+│   ├── Lab-01_8085 multiplication and division/
+│   ├── Lab-02_BCD-to-seven-segment display/
+│   └── Lab-03_Waveform generation using 8085 and 8255/
 │
-├── 8051/
-│   ├── Lab-4/ Kali Project/
-│   └── Lab-5/ Kali Project/
+├── 8051_Microcontrollers/
+│   ├── Lab-4_8051 programming/ Kali Project/
+│   └── Lab-5_8051 Jump, Call, and Return/ Kali Project/
 │
 ├── Screenshots/
 ├── .gitignore

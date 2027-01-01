@@ -39,3 +39,8 @@ START:  MOV A,#79H      ; Load first number
         MOV R6,A        ; Save final higher byte
 
 STOP:   SJMP STOP       ; Stop execution
+
+; NOTE:
+; ADD and ADDC instructions perform the three-number addition.
+; SJMP STOP is used to keep the program running after completion.
+; The jump instruction is not used in the addition calculation.

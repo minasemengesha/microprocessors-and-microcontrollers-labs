@@ -23,9 +23,14 @@ Microprocessors-and-Microcontrollers-Labs/
 │   ├── Lab-02_BCD-to-seven-segment display/
 │   └── Lab-03_Waveform generation using 8085 and 8255/
 │
-├── 8051_Microcontrollers/
-│   ├── Lab-4_8051 programming/ Kali Project/
-│   └── Lab-5_8051 Jump, Call, and Return/ Kali Project/
+8051_Microcontrollers/
+├── Lab-4_8051-programming/
+│   ├── exchange.asm
+│   ├── maximum.asm
+│   └── minimum.asm
+└── Lab-5_8051-Jump,-Call,-and-Return/
+    ├── jump_addition.asm
+    └── factorial.asm
 │
 ├── Screenshots/
 ├── .gitignore

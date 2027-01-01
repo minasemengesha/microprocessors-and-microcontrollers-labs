@@ -26,3 +26,9 @@ SAW:    OUT 00H         ; Send digital value to DAC
         JMP SAW         ; Continue from 00H
 
         HLT             ; Not normally reached
+
+; NOTE:
+; Port A address (00H) and control register address (03H)
+; are assumed for this program.
+; Verify these addresses with the actual 8085 trainer kit
+; before hardware execution.

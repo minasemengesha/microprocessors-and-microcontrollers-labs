@@ -40,3 +40,9 @@ WAIT:   DCX D           ; Decrease counter
         JNZ WAIT        ; Continue until zero
 
         RET             ; Return to main program
+
+; NOTE:
+; Port A address (00H) and control register address (03H)
+; are assumed for this program.
+; Verify these addresses with the actual 8085 trainer kit
+; before hardware execution.

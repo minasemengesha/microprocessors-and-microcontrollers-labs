@@ -33,3 +33,10 @@ DOWN:   DCR A           ; Decrement accumulator
         JMP UP          ; Repeat waveform
 
         HLT             ; Not normally reached
+
+
+; NOTE:
+; Port A address (00H) and control register address (03H)
+; are assumed for this program.
+; Verify these addresses with the actual 8085 trainer kit
+; before hardware execution.

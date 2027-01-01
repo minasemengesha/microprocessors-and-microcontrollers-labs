@@ -53,8 +53,8 @@
 ; 16. Save the remaining value in A as the remainder.
 ; 17. Store the quotient at memory location 2052H.
 ; 18. Store the remainder at memory location 2053H.
-; 19. Terminate the program.
-;
+; 19. Store the success status at memory location 2054H.
+; 20. Terminate the program.
 ; ------------------------------------------------------------
 ; 4. MEMORY LOCATIONS
 ; ------------------------------------------------------------
@@ -63,11 +63,13 @@
 ; 2051H = Dividend
 ; 2052H = Quotient
 ; 2053H = Remainder (additional output)
+; 2054H = Status (00H = success, 01H = division by zero)
 ;
 ; NOTE:
 ; If divisor is zero:
 ; 2052H = FFH (error indicator)
 ; 2053H = Original dividend
+; 2054H = 01H (division-by-zero status)
 ;
 ; ------------------------------------------------------------
 ; 5. ASSEMBLY LANGUAGE PROGRAM
@@ -95,6 +97,8 @@ START:  NOP                ; No operation
         ORA A              ; Check whether divisor is zero
         JZ DIV_ZERO        ; If zero, jump to error handling
 
+        MVI A, 00H         ; Set status to success
+        STA 2054H          ; Store success status
         MOV A, D           ; Restore original dividend into A
 
 ; DIVISION USING REPEATED SUBTRACTION
@@ -120,6 +124,9 @@ DONE:   MOV D, A           ; Save remainder temporarily in D
 ; DIVISION BY ZERO HANDLING
 
 DIV_ZERO:
+
+        MVI A, 01H         ; Set division-by-zero status
+        STA 2054H          ; Store error status
 
         MVI A, FFH         ; FFH indicates division-by-zero error
         STA 2052H          ; Store error indicator as quotient
@@ -241,9 +248,9 @@ DIV_ZERO:
 ; ------------------------------------------------------------
 ; Thus, the 8085 assembly language program for dividing two
 ; 8-bit unsigned numbers using repeated subtraction was
-; implemented and tested successfully in GNU Simulator.
-; The quotient is stored at memory location 2052H and the
-; remainder is stored at memory location 2053H.
+; implemented. The quotient is stored at 2052H, the
+; remainder at 2053H, and the status at 2054H.
+; Simulator testing is required to verify all test cases.
 ;
 ; ------------------------------------------------------------
 ; 10. TASK
